@@ -27,6 +27,19 @@ This will create the source directory:
 libvmdk-<version>
 ```
 
+## Git
+To retrieve the source from the git repository make sure to install: git, aclocal, autoconf, automake, autopoint, gettextize and libtoolize.
+
+To download and prepare the source for building run:
+```
+git clone https://github.com/libyal/libvmdk.git
+cd libvmdk/
+./synclibs.sh
+./autogen.sh
+```
+
+**Note that the source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".**
+
 # Using GNU Compiler Collection (GCC)
 
 Before you build the libvmdk source code using the GNU Compiler Collection (GCC) you'll need to have compilation and build tools installed.
@@ -319,6 +332,9 @@ Version 2010 is able to convert these files into its newer versions.
 The Microsoft Visual Studio express version is sufficient.
 Note that if you want to build 64-bit version with the express version you'll need at least 2010.
 Also see the section: Microsoft Visual Studio 2010 express and 64-bit compilation.
+
+Note that if you want to build libvmdk from source checked out of git with Visual Studio make sure the autotools are able to make a distribution package of libvmdk before trying to build it.
+You can create distribution package by running: "make dist".
 
 To compile libvmdk using Microsoft Visual Studio you'll need:
 * zlib (required for compressed image support)
