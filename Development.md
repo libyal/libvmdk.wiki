@@ -12,6 +12,6 @@ pyvmdk.get_version()
 import pyvmdk
 
 help(pyvmdk)
-help(pyvmdk.None)
+help(pyvmdk.handle)
 ```
 
