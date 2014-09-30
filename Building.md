@@ -12,7 +12,7 @@ Or directly packaged with different package managers:
 
 # Getting the source
 ## Source package
-To retrieve the source package go to the [downloads](https://googledrive.com/host/0B3fBvzttpiiSSzlxcHFxRC0zYTA/) page and download the file named:
+To retrieve the source package go to the [downloads](https://googledrive.com/host/0B3fBvzttpiiSQ1dOUmhqMkR2cm8/) page and download the file named:
 ```
 libvmdk-alpha-<version>.tar.gz
 ```
