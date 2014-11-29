@@ -1,5 +1,9 @@
 libvmdk is a library to access the VMware Virtual Disk (VMDK) format.
 
+Project information:
+* Status: alpha
+* Licence: LGPLv3+
+
 Read supported extent file formats:
 * RAW (flat)
 * COWD version 1 (sparse)
@@ -16,12 +20,13 @@ VMDK format features not supported at the moment:
 
 Work in progress:
 * Dokan library support
+* Thread-safety in handle API functions
 
 Planned:
-* Multi-threading support
 * Python 3 support
 
 For more information see:
 * [How to build from source](https://github.com/libyal/libvmdk/wiki/Building)
-* [Downloads](https://googledrive.com/host/0B3fBvzttpiiSQ1dOUmhqMkR2cm8/)
+* [Downloads](https://github.com/libyal/libvmdk/releases)
+* [Documentation](https://googledrive.com/host/0B3fBvzttpiiSQ1dOUmhqMkR2cm8/)
 
