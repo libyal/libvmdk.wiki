@@ -2,6 +2,7 @@
 To mount a VMDK image you can use vmdkmount.
 
 There is support for the following back-ends:
+
 * Dokan library
 * fuse
 * OSXFuse
@@ -11,7 +12,7 @@ To build vmdkmount see [Building](https://github.com/libyal/libvmdk/wiki/Buildin
 # Mounting
 To mount a VMDK image:
 ```
-vmdkmountNone image.vmdk /mnt/vmdkimage/
+vmdkmount image.vmdk /mnt/vmdkimage/
 ```
 
 This will expose a device file that provides the RAW storage media data contained in the VMDK image.
@@ -43,13 +44,13 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the vmdkmount -X option:
 ```
-vmdkmount -X allow_rootNone image.vmdk /mnt/vmdkimage/
+vmdkmount -X allow_root image.vmdk /mnt/vmdkimage/
 ```
 
 ## Windows
 To mount a VMDK image on Windows:
 ```
-vmdkmountNone image.vmdk x:
+vmdkmount image.vmdk x:
 ```
 
 At the moment the vmdkmount keeps a hold on the console.
@@ -83,12 +84,14 @@ Building:
 ```
 
 On Mac OS X:
+
 * make sure that you only have OSXFuse installed and not another variant, like MacFuse, besides it.
 * try adding the C pre processor flags that set the fuse API version, e.g.
 
 ```
 CPPFLAGS=-DFUSE_USE_VERSION=26 ./configure
 ```
+
 * if all else fails; file a support issue and attach config.log
 
 On Ubuntu:
