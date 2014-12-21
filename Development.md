@@ -11,6 +11,7 @@ pyvmdk.get_version()
 ```
 import pyvmdk
 
+
 vmdk_handle = pyvmdk.handle()
 
 vmdk_handle.open("image.vmdk")
@@ -24,6 +25,7 @@ vmdk_handle.close()
 ## Open handle using a file-like object
 ```
 import pyvmdk
+
 
 file_object = open("image.vmdk", "rb")
 
@@ -69,6 +71,7 @@ vmdk_handle.close()
 ```
 import pyvmdk
 import pytsk3
+
 
 class vmdk_Img_Info(pytsk3.Img_Info):
   def __init__(self, vmdk_handle):
