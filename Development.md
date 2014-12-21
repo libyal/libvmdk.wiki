@@ -30,7 +30,35 @@ file_object = open("image.vmdk", "rb")
 vmdk_handle = pyvmdk.handle()
 
 vmdk_handle.open_file_object(file_object)
-vmdk_handle.open_extent_data_files()
+base_directory = os.path.dirname(filename)
+
+extent_data_files = []
+for extent_descriptor in vmdk_handle.extent_descriptors:
+  extent_data_filename = extent_descriptor.filename
+
+  _, path_separator, filename = extent_data_filename.rpartition("/")
+  if not path_separator:
+    _, path_separator, filename = extent_data_filename.rpartition("\\")
+
+  if not path_separator:
+    filename = extent_data_filename
+
+  extent_data_file_path = os.path.join(base_directory, filename)
+
+  if not os.path.exists(extent_data_file_path):
+    break
+
+  extent_data_files.append(extent_data_file_path)
+
+if len(extent_data_files) != vmdk_handle.number_of_extents:
+  raise RuntimeError("Unable to locate all extent data files.")
+
+file_objects = []
+for extent_data_file_path in extent_data_files:
+  file_object = open(extent_data_file_path, "rb")
+  file_objects.append(file_object)
+
+vmdk_handle.open_extent_data_files_file_objects(file_objects)
 
 vmdk_handle.close()
 ```
@@ -46,7 +74,7 @@ class vmdk_Img_Info(pytsk3.Img_Info):
   def __init__(self, vmdk_handle):
     self._vmdk_handle = vmdk_handle
     super(vmdk_Img_Info, self).__init__(
-        url='', type=pytsk3.TSK_IMG_TYPE_EXTERNAL)
+        url="", type=pytsk3.TSK_IMG_TYPE_EXTERNAL)
 
   def close(self):
     self._vmdk_handle.close()
@@ -62,6 +90,7 @@ class vmdk_Img_Info(pytsk3.Img_Info):
 vmdk_handle = pyvmdk.handle()
 
 vmdk_handle.open("image.vmdk")
+vmdk_handle.open_extent_data_files()
 
 img_info = vmdk_Img_Info(vmdk_handle)
 
