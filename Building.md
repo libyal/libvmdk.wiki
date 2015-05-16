@@ -62,6 +62,17 @@ Install the following packages:
 sudo port install autoconf automake gettext libtool pkgconfig
 ```
 
+### Microsoft Visual Studio
+Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'll need to use the Windows PowerShell scripts instead:
+```
+git clone https://github.com/libyal/libvmdk.git
+cd libvmdk\
+.\synclibs.ps1
+.\autogen.ps1
+```
+
+Check "appveyor.yml" to make sure there are additional PowerShell scripts you need to run.
+
 # Using GNU Compiler Collection (GCC)
 
 Before you build the libvmdk source code using the GNU Compiler Collection (GCC) you'll need to have compilation and build tools installed.

@@ -20,7 +20,7 @@ vmdk_handle.open_extent_data_files()
 vmdk_handle.close()
 ```
 
-**Note that the explicit call to close is not required.**
+The explicit call to vmdk_handle.close() is not required.
 
 ## Open handle using a file-like object
 ```
@@ -65,7 +65,7 @@ vmdk_handle.open_extent_data_files_file_objects(file_objects)
 vmdk_handle.close()
 ```
 
-**Note that the explicit call to close is not required.**
+The explicit call to vmdk_handle.close() is not required.
 
 ## Combining pyvmdk with pytsk3
 ```
