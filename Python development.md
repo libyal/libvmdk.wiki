@@ -1,4 +1,9 @@
-# Python development
+libvmdk comes with Python-bindings (pyvmdk).
+
+Below are examples how use pyvmdk.
+To build pyvmdk see [Building](Building).
+
+# Examples
 
 ## Get version
 ```
