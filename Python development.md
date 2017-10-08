@@ -1,22 +1,31 @@
-libvmdk comes with Python-bindings (pyvmdk).
+libvmdk comes with Python-bindings named pyvmdk.
 
 Below are examples how use pyvmdk.
+They assume you have a working version of pyvmdk on your system.
 To build pyvmdk see [Building](Building).
 
-# Examples
+# Import
 
-## Get version
+To be able to use pyvmdk in your Python scripts add the following import:
+
 ```
 import pyvmdk
+```
 
+# Get version
+
+The get_version() module function can be used to retrieve the version of the pyvmdk.
+
+```
 pyvmdk.get_version()
 ```
 
-## Open handle
+This will return a textual string (Unicode) that contains the libvmdk version.
+Since pyvmdk is a wrapper around libvmdk it does not have a separate version.
+
+# Open handle
+
 ```
-import pyvmdk
-
-
 vmdk_handle = pyvmdk.handle()
 
 vmdk_handle.open("image.vmdk")
@@ -27,11 +36,9 @@ vmdk_handle.close()
 
 The explicit call to vmdk_handle.close() is not required.
 
-## Open handle using a file-like object
+# Open handle using a file-like object
+
 ```
-import pyvmdk
-
-
 file_object = open("image.vmdk", "rb")
 
 vmdk_handle = pyvmdk.handle()
@@ -72,12 +79,16 @@ vmdk_handle.close()
 
 The explicit call to vmdk_handle.close() is not required.
 
+# Examples
+
 ## Combining pyvmdk with pytsk3
+
+The following additional import is required:
 ```
-import pyvmdk
 import pytsk3
+```
 
-
+```
 class vmdk_Img_Info(pytsk3.Img_Info):
   def __init__(self, vmdk_handle):
     self._vmdk_handle = vmdk_handle
@@ -105,7 +116,8 @@ img_info = vmdk_Img_Info(vmdk_handle)
 fs_info = pytsk3.FS_Info(img_info, offset=63 * 512)
 ```
 
-## Also see
+# Also see
+
 ```
 import pyvmdk
 

@@ -48,7 +48,6 @@ To retrieve the source from the git repository make sure to install:
 * libtoolize
 * pkg-config
 
-
 To download and prepare the source for building run:
 ```
 git clone https://github.com/libyal/libvmdk.git
@@ -91,7 +90,7 @@ Before you build the libvmdk source code using the GNU Compiler Collection (GCC)
 * On a Mac OS X system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
 
 Also make sure to have the following dependencies including source headers installed:
-* zlib (optional but required for compressed image support)
+* zlib (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
 
 If you want to be able to use vmdkmount, make sure that:
 
@@ -139,9 +138,8 @@ To make a static library add --enable-shared=no to configure, .e.g:
 Some distributions provide separate packages for static versions of libraries. Make sure you have a static versions of:
 
 * glibc
-* zlib (for compressed image support)
+* zlib (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
 * fuse (optional, can be disabled by --with-libfuse=no)
-
 
 To make static executables add --enable-static-executables=yes to configure, .e.g:
 ```
@@ -173,8 +171,7 @@ If you want to use Cygwin to build libvmdk make sure to have the following packa
 * libtool
 * make
 * pkg-config
-* zlib-devel (optional but required for compressed image support)
-
+* zlib-devel (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
 
 After following the GNU Compiler Collection (GCC) build instructions you should end up with the following DLL:
 ```
@@ -256,8 +253,7 @@ To build libvmdk on Sun Solaris make sure that /usr/ccs/bin and /usr/sfw/bin are
 # Using Minimalist GNU for Windows (MinGW)
 To compile libvmdk using MinGW you'll need:
 * MinGW
-* MinGW build of zlib library and source headers (optional but required for compressed image support)
-
+* MinGW build of zlib library and source headers (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
 
 To build use:
 ```
@@ -393,7 +389,7 @@ You can create distribution package by running: "make dist".
 
 To compile libvmdk using Microsoft Visual Studio you'll need:
 
-* zlib (required for compressed image support)
+* zlib (for DEFLATE compression support)
 
 If you want to be able to use vmdkmount you'll need Dokan library see the corresponding section below.
 Otherwise ignore or remove the dokan_dll and vmdkmount Visual Studio project files.
@@ -499,14 +495,15 @@ These DLLs can be found in the same directory as libvmdk.dll.
 To build a 64-bit version of libvmdk with Microsoft Visual Studio
 express you'll need at least the 2010 version.
 
-### Microsoft Visual Studio 2010
+### Microsoft Visual Studio express 2010 and later
 First make sure to enabling 64-bit compilation support on Microsoft Visual
-Studio 2010 express. Since this can be a tedious process, some relevant links:
+Studio. For Visual Studio 2010 express this can be a tedious process, some
+relevant links:
 
 * http://msdn.microsoft.com/en-us/library/vstudio/9yb4317s(v=vs.100).aspx
 * http://support.microsoft.com/kb/2519277
 
-If you have set it up correctly the following should work:
+If you have set up Visual Studio correctly the following should work:
 
 Go to:
 ```
@@ -524,19 +521,22 @@ Additionally for every project change:
 Configuration Properties -> General -> Platform Toolset
 ```
 
-Into "Windows7.1SDK"
+Into "Windows7.1SDK" or equivalent.
+
+### msvscpp-convert script
 
 If you've Python installed on your Visual Studio build machine you can try
-running [msvscpp-convert](https://github.com/libyal/libyal/wiki/msvscpp-convert)
+running [msvscpp-convert](https://github.com/libyal/vstools/wiki/msvscpp-convert-script)
 to convert the Visual Studio 2008 solution files to 2010 format and add the x64
-settings for you.
+settings for you with the option `--extend-with-x64`.
 
 ```
-msvscpp-convert.py --to 2010 msvscpp\libcstring.sln
+msvscpp-convert.py --extend-with-x64 --output-format 2010 msvscpp\libvmdk.sln
 ```
 
 This will create a subdirectory named vs2010 which contains the Visual Studio
 2010 solution files.
+
 # Using Debian package tools (DEB)
 
 To build libvmdk using the Debian package tools make sure you have the following packages installed:
