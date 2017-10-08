@@ -13,7 +13,7 @@ Or directly packaged with different package managers:
 
 * [Using Debian package tools (DEB)](Building#using-debian-package-tools-deb)
 * [Using RedHat package tools (RPM)](Building#using-redhat-package-tools-rpm)
-* [Using Mac OS X pkgbuild](Building#using-mac-os-x-pkgbuild)
+* [Using macOS pkgbuild](Building#using-macos-pkgbuild)
 * [Using setup.py](Building#using-setuppy)
 
 # Getting the source
@@ -64,8 +64,8 @@ On Debian based Linux distributions such as Ubuntu install the following package
 sudo apt install autoconf automake autopoint libtool pkg-config
 ```
 
-### Mac OS X
-On Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
+### macOS
+On macOS the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
 Install the following packages:
 ```
 sudo port install autoconf automake gettext libtool pkgconfig
@@ -87,7 +87,7 @@ Check "appveyor.yml" to make sure there are additional PowerShell scripts you ne
 Before you build the libvmdk source code using the GNU Compiler Collection (GCC) you'll need to have compilation and build tools installed.
 
 * On a Linux system make sure you have build-essential (Debian-based) or the Development Tools (RedHat-based) packages installed.
-* On a Mac OS X system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
+* On a macOS system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
 
 Also make sure to have the following dependencies including source headers installed:
 * zlib (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
@@ -95,7 +95,7 @@ Also make sure to have the following dependencies including source headers insta
 If you want to be able to use vmdkmount, make sure that:
 
 * on a Linux system you have libfuse-dev (Debian-based) or fuse-devel (RedHat-based) installed.
-* on a Mac OS X system, you have OSXFuse (http://osxfuse.github.com/) installed.
+* on a macOS system, you have OSXFuse (http://osxfuse.github.com/) installed.
 
 To build the libvmdk source code change into the source directory and run the following commands:
 ```
@@ -152,7 +152,7 @@ To compile the Python-bindings you'll need the Python development files.
 Make sure that on:
 
 * a Linux machine, you have python-dev (Debian-based) or python-devel (RedHat-based) installed.
-* a Mac OS X machine, XCode if you're using a different Python source tree see Mac OS X notes below.
+* a macOS machine, XCode if you're using a different Python source tree see macOS notes below.
 
 Adding --enable-python when running ./configure will enable the Python-bindings to be build.
 ```
@@ -191,9 +191,9 @@ To be able to use the DLL on other systems than the build system you'll also nee
 
 * cygwin1.dll
 
-## Mac OS X
+## macOS
 ### Universal binary
-With XCode you can build a Mac OS X universal binary to run on multiple architectures. The supported architectures and exact command differs per version of Mac OS X.
+With XCode you can build a macOS universal binary to run on multiple architectures. The supported architectures and exact command differs per version of macOS.
 
 #### Mac OS X 10.4
 E.g. on Mac OS X 10.4 to build an PPC and Intel 32-bit multi binary, run the following commands:
@@ -229,7 +229,7 @@ make install
 If you find that libtoolize is missing use glibtoolize instead.
 
 ### Python-bindings
-Mac OS X comes with multiple platform specific build Python versions. If you install a different version of Python on Mac OS X make sure that when building and running the Python-bindings you're using the correct version otherwise it will likely result in one of the following errors:
+macOS comes with multiple platform specific build Python versions. If you install a different version of Python on macOS make sure that when building and running the Python-bindings you're using the correct version otherwise it will likely result in one of the following errors:
 ```
 Fatal Python error: Interpreter not initialized (version mismatch?)
 ```
@@ -593,8 +593,8 @@ To install, e.g. the library:
 sudo rpm -ivh libvmdk-<version>-1.<arch>.rpm
 ```
 
-# Using Mac OS X pkgbuild
-pkgbuild can be used to create a Mac OS X package.
+# Using macOS pkgbuild
+pkgbuild can be used to create a macOS package.
 
 The following instructions show how to build libvmdk.pkg and libvmdk.dmg from the command line.
 
