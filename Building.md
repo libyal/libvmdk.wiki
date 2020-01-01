@@ -61,14 +61,14 @@ The source from the git repository will not work without synchronizing the libra
 ### Debian/Ubuntu
 On Debian based Linux distributions such as Ubuntu install the following packages:
 ```
-sudo apt install autoconf automake autopoint libtool pkg-config
+sudo apt install git autoconf automake autopoint libtool pkg-config
 ```
 
 ### macOS
 On macOS the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
 Install the following packages:
 ```
-sudo port install autoconf automake gettext libtool pkgconfig
+sudo port install git autoconf automake gettext libtool pkgconfig
 ```
 
 ### Microsoft Visual Studio
@@ -77,10 +77,9 @@ Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'
 git clone https://github.com/libyal/libvmdk.git
 cd libvmdk\
 .\synclibs.ps1
+.\synczlib.ps1
 .\autogen.ps1
 ```
-
-Check "appveyor.yml" to make sure there are additional PowerShell scripts you need to run.
 
 # Using GNU Compiler Collection (GCC)
 
@@ -192,39 +191,6 @@ To be able to use the DLL on other systems than the build system you'll also nee
 * cygwin1.dll
 
 ## macOS
-### Universal binary
-With XCode you can build a macOS universal binary to run on multiple architectures. The supported architectures and exact command differs per version of macOS.
-
-#### Mac OS X 10.4
-E.g. on Mac OS X 10.4 to build an PPC and Intel 32-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.6
-E.g. on Mac OS X 10.6 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.7
-E.g. on Mac OS X 10.7 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
 ### libtoolize
 If you find that libtoolize is missing use glibtoolize instead.
 
@@ -410,29 +376,13 @@ Add the following definitions:
 ```
 
 ## zlib
-Download the latest zlib source distribution package including from the zlib project site: http://www.gzip.org/zlib/.
+Download the latest zlib source distribution package including from the zlib project site: https://zlib.net/.
 Extract the contents of the zlib source distribution package to the directory containing the libvmdk-```<version>``` directory.
 Normally the extracted zlib source directory will have a version number e.g. zlib-1.2.8, to remain version independent rename the directory to zlib.
 
 ## Dokan library
-Get the Dokan installation from: http://dokan-dev.net/en/ and install the driver.
-
-Get the source.
-```
-svn checkout http://dokan.googlecode.com/svn/trunk/ dokan
-```
-
-The Visual Studio project files expect the source directory to be named dokan and located in the directory containing the libvmdk-```<version>``` directory.
-
-Download [dokan.patch](https://googledrive.com/host/0B3fBvzttpiiSZDA2Y3hBeWRUUzg/dokan.patch).
-
-Apply the patch:
-```
-cd dokan
-patch -p1 < ../dokan.patch
-```
-
-The Dokan library is now ready to be build from the libvmdk Visual Studio solution file and will be named dokan.dll.
+Get the Dokan from: http://dokan-dev.github.io and install the library and
+driver.
 
 ## Python-bindings
 To compile the pyvmdk Python-bindings you'll need the Python development files which are part of the Python.org windows installer package.
@@ -541,7 +491,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libvmdk using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev zlib1g-dev libfuse-dev python-all-dev python3-all-dev
+sudo apt install build-essential debhelper fakeroot autotools-dev zlib1g-dev libfuse-dev python-all-dev python3-all-dev
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -569,7 +519,7 @@ sudo dpkg -i libvmdk_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libvmdk using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build zlib-devel fuse-devel python-devel python3-devel
+dnf install rpm-build zlib-devel fuse-devel python-devel python3-devel
 ```
 
 To build:
@@ -600,9 +550,11 @@ The following instructions show how to build libvmdk.pkg and libvmdk.dmg from th
 
 First build libvmdk:
 ```
-./configure --prefix=/usr --enable-python --with-pyprefix
+./configure --prefix=/usr/local --enable-python --with-pyprefix
 make
 ```
+
+For System Integrity Protection "/usr/local" is used instead of "/usr".
 
 Next install the build files using DESTDIR
 ```
@@ -628,7 +580,7 @@ $PWD/tmp/
 If you are planning to distribute libvmdk.pkg make sure it contains a copy of LGPL license:
 ```
 mkdir -p $PWD/tmp/usr/share/doc/libvmdk
-cp AUTHORS COPYING NEWS README $PWD/tmp/usr/share/doc/libvmdk
+cp AUTHORS COPYING COPYING.LESSER NEWS README $PWD/tmp/usr/share/doc/libvmdk
 ```
 
 To create the package (directory):

@@ -1,5 +1,5 @@
 # Introduction
-To mount a VMDK image you can use vmdkmount.
+To mount a VMware Virtual Disk (VMDK) image file you can use vmdkmount.
 
 There is support for the following back-ends:
 
@@ -12,12 +12,12 @@ To build vmdkmount see [Building](https://github.com/libyal/libvmdk/wiki/Buildin
 # Mounting
 To mount a VMDK image:
 ```
-vmdkmount image.vmdk /mnt/vmdkimage/
+vmdkmount image.vmdk /mnt/fuse
 ```
 
 This will expose a device file that provides the RAW storage media data contained in the VMDK image.
 ```
-/mnt/vmdkimage/vmdk1
+/mnt/fuse/vmdk1
 ```
 
 If you get the error:
@@ -28,7 +28,21 @@ No sub system to mount VMDK.
 That means fuse was not detected when building the vmdktools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
 
-## Why is /mnt/vmdkimage/ not accessible as root
+If your operating system supports loop devices, such as Linux, mount can be used
+to mount the device file as a loop device:
+```
+mount -o loop,ro,offset=${OFFSET} /mnt/fuse/vmdk1 /mnt/file_system
+```
+
+Make sure to define ${OFFSET} to contan the byte offset, relative to the start
+of the device file, of the start of the file system.
+
+On Mac OS hdiutil can be used to mount the device file:
+```
+hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount /mnt/fuse/vmdk1
+```
+
+## Why is /mnt/fuse not accessible as root
 By default fuse prevents root access to the mount point when a VMDK image is mounted.
 To enable this functionality first check the fuse documentation.
 
@@ -44,7 +58,7 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the vmdkmount -X option:
 ```
-vmdkmount -X allow_root image.vmdk /mnt/vmdkimage/
+vmdkmount -X allow_root image.vmdk /mnt/fuse
 ```
 
 ## Windows
@@ -61,14 +75,14 @@ X:\VMDK1
 ```
 
 # Unmounting
-You can unmount /mnt/vmdkimage/ using umount:
+You can unmount /mnt/fuse using umount:
 ```
-umount /mnt/vmdkimage/
+umount /mnt/fuse
 ```
 
 Or fusermount:
 ```
-fusermount -u /mnt/vmdkimage/
+fusermount -u /mnt/fuse
 ```
 
 ## Windows
