@@ -31,5 +31,5 @@ For more information see:
 
 * [How to build from source](https://github.com/libyal/libvmdk/wiki/Building)
 * [Downloads](https://github.com/libyal/libvmdk/releases)
-* [Documentation](https://github.com/libyal/libvmdk/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libvmdk/tree/main/documentation)
 
