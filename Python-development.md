@@ -25,18 +25,22 @@ Since pyvmdk is a wrapper around libvmdk it does not have a separate version.
 
 # Open handle
 
+## Open a handle by path
+
 ```
 vmdk_handle = pyvmdk.handle()
 
 vmdk_handle.open("image.vmdk")
 vmdk_handle.open_extent_data_files()
 
+...
+
 vmdk_handle.close()
 ```
 
-The explicit call to vmdk_handle.close() is not required.
+The explicit call to vmdk_handle.close() is not required. Close only must be called once all operations on the handle have been completed.
 
-# Open handle using a file-like object
+## Open a handle using a file-like object
 
 ```
 file_object = open("image.vmdk", "rb")
@@ -74,10 +78,12 @@ for extent_data_file_path in extent_data_files:
 
 vmdk_handle.open_extent_data_files_file_objects(file_objects)
 
+...
+
 vmdk_handle.close()
 ```
 
-The explicit call to vmdk_handle.close() is not required.
+The explicit call to vmdk_handle.close() is not required. Close only must be called once all operations on the handle have been completed and will not close the file-like object itself.
 
 # Examples
 
