@@ -14,23 +14,57 @@ Or directly packaged with different package managers:
 * [Using Debian package tools (DEB)](Building#using-debian-package-tools-deb)
 * [Using RedHat package tools (RPM)](Building#using-redhat-package-tools-rpm)
 * [Using macOS pkgbuild](Building#using-macos-pkgbuild)
-* [Using setup.py](Building#using-setuppy)
+* [Building a Python wheel](Building#building-a-python-wheel)
 
 # Getting the source
 ## Source distribution package
+
 To retrieve the source distribution package go to the [downloads](https://github.com/libyal/libvmdk/releases) page and download the file named:
+
 ```
 libvmdk-alpha-<version>.tar.gz
 ```
 
 To extract the source distribution package run:
+
 ```
 tar xfv libvmdk-alpha-<version>.tar.gz
 ```
 
 This will create the source directory:
+
 ```
 libvmdk-<version>
+```
+
+### Verification
+
+The source distribution package can be verified with the corresponding .asc file:
+
+```
+gpg --verify libvmdk-alpha-<version>.tar.gz.asc libvmdk-alpha-<version>.tar.gz
+```
+
+Where the corresponding public key can be found on [keyserver.ubuntu.com](http://keyserver.ubuntu.com:11371/pks/lookup?fingerprint=on&op=index&search=0x0ED9020DA90D3F6E70BD3945D9625E5D7AD0177E)
+
+A successful verification will look similar to:
+
+```
+gpg: Signature made Sun 01 Jan 2017 09:28:04 AM CET using RSA key ID 7AD0177E
+gpg: lookup_hashtable failed: eof
+gpg: Good signature from "Joachim Metz <joachim.metz@gmail.com>"
+gpg: lookup_hashtable failed: eof
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 0ED9 020D A90D 3F6E 70BD  3945 D962 5E5D 7AD0 177E
+```
+
+An unsuccessful verification will look similar to:
+
+```
+gpg: Signature made Sun 01 Jan 2017 09:28:04 AM CET using RSA key ID 7AD0177E
+gpg: lookup_hashtable failed: eof
+gpg: BAD signature from "Joachim Metz <joachim.metz@gmail.com>"
 ```
 
 ## Git
@@ -168,7 +202,7 @@ To compile the Python-bindings you'll need the Python development files.
 
 Make sure that on:
 
-* a Linux machine, you have python3-dev (Debian-based) or python3-devel (RedHat-based) installed.
+* a Linux machine, you have python3-dev (Debian-based) or python3-devel (RedHat-based), and python3-setuptools (since m4/python.m4 uses distutils) installed.
 * a macOS machine, XCode if you're using a different Python source tree see macOS notes below.
 
 Adding --enable-python when running ./configure will enable the Python-bindings to be build.
@@ -367,12 +401,12 @@ To compile the pyvmdk Python-bindings you'll need the Python development files w
 The Microsoft Visual Studio files are configured to look in:
 
 ```
-C:\Python2.7\
+C:\Python3.12\
 ```
 
 If you want to have the Python development files in a different location you'll have to change the pyvmdk Microsoft Visual Studio settings.
 
-Note that the VSDebug build of the Python-bindings will fail since the Python development files do not come with python2.7_d.lib.
+Note that the VSDebug build of the Python-bindings will fail since the Python development files do not come with python3.12_d.lib.
 
 If you do not intend to build the Python-bindings you can safely ignore build errors regarding: pyvmdk.
 
@@ -451,15 +485,15 @@ Configuration Properties -> General -> Platform Toolset
 
 Into "Windows7.1SDK" or equivalent.
 
-### msvscpp-convert script
+### msvscpp_convert script
 
 If you've Python installed on your Visual Studio build machine you can try
-running [msvscpp-convert](https://github.com/libyal/vstools/wiki/msvscpp-convert-script)
+running [msvscpp_convert](https://github.com/libyal/vstools/wiki/msvscpp-convert-script)
 to convert the Visual Studio 2008 solution files to 2010 format and add the x64
 settings for you with the option `--extend-with-x64`.
 
 ```
-msvscpp-convert.py --extend-with-x64 --output-format 2010 msvscpp\libvmdk.sln
+msvscpp_convert.py --extend-with-x64 --output-format 2010 msvscpp\libvmdk.sln
 ```
 
 This will create a subdirectory named vs2010 which contains the Visual Studio
@@ -470,7 +504,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 To build libvmdk using the Debian package tools make sure you have the following packages installed:
 
 ```
-sudo apt install autotools-dev build-essential debhelper dh-autoreconf dh-python fakeroot pkg-config zlib1g-dev libfuse-dev python3-dev python3-setuptools
+sudo apt install autotools-dev build-essential debhelper dh-autoreconf dh-python fakeroot libfuse-dev pkg-config python3-dev python3-setuptools zlib1g-dev
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -584,16 +618,18 @@ To create a distributable disk image:
 hdiutil create ../libvmdk-<version>.dmg -srcfolder ../libvmdk-<version>.pkg -fs HFS+
 ```
 
-# Using setup.py
-setup.py can be used to create a Python-binding only build.
+# Building a Python wheel
+The Python build module can be used to create a Python wheel.
+
+To create a wheel in the dist sub directory:
 
 ```
-python setup.py build
-sudo python setup.py install
+python -m build --outdir=dist --wheel
 ```
 
-For more details see:
+To install the wheel:
+
 ```
-python setup.py --help
+python -m pip install --find-links=dist --no-index libvmdk-python
 ```
 
